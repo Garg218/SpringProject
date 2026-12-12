@@ -26,9 +26,6 @@ public class CustomUserDetails implements UserDetailsService {
 
         throw new UsernameNotFoundException("user not found");}
 
-
-
-
         return new UserPrincipal(user);
 
     }

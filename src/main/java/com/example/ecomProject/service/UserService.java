@@ -18,6 +18,8 @@ public class UserService {
     @Autowired
     private AuthenticationManager authenticationManager;
 
+    @Autowired
+    private  JWTService jwt;
 
     private BCryptPasswordEncoder bCryptPasswordEncoder = new BCryptPasswordEncoder(12);
 
@@ -31,7 +33,7 @@ public class UserService {
     public String verify(Users users) {
         Authentication authentication = authenticationManager.authenticate(new UsernamePasswordAuthenticationToken(users.getUsername(),users.getPassword()));
         if(authentication.isAuthenticated())
-            return "success";
+            return jwt.generateKey(users.getUsername());
 
         return "failed";
     }
